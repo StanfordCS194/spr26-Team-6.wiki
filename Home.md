@@ -1,6 +1,6 @@
 Welcome to the spr26-Team-6 wiki! Our official team name is BAGEA, an anagram of our first initials!
 
-Team Logo: <img width="356" height="312.5" alt="Team Logo" src="https://github.com/user-attachments/assets/f1266175-b3e9-45a7-98c3-4a455bdebee4" />
+<img width="356" height="312.5" alt="Team Logo" align="center" src="https://github.com/user-attachments/assets/f1266175-b3e9-45a7-98c3-4a455bdebee4" />
 
 Team Music: Self-Aware by Temper City
 
