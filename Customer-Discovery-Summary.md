@@ -83,7 +83,10 @@ We shared a front-end prototype with the target audience with partial functional
 - The dashboard shows examples of RFP matches. When a **"Recommended RFP"** card is selected from the right-hand menu, a detail window appears with more information about the RFP. This detail window includes buttons for **generating a summary**, **generating a proposal template**, and **saving the RFP** to the user profile.
 - The prototype also includes a **profile** button, which allows users to see their saved RFPs. The profile window also allows for ingestion of client capability data, which will eventually feed our matching algorithm to generate client–RFP compatibility scores. Though our databases are not yet set up, this data ingestion will eventually feed the client database and allow us to persist user data.
 
-**Prototype link:** **[mock](https://spr26-team-6-mock.vercel.app/)**
+**Prototype Link:** **[mock](https://spr26-team-6-mock.vercel.app/)**
+
+We also shared our proposed technical architecture with our clients, sharing with them how each component would feed into the front-end prototype and what they could expect out of the functionality.
+**Technical Summary Link:** **[Document](https://docs.google.com/document/d/1V5Vs0wRscXEMJV1E5elJMjeA0yhDqNzVu3URiEINa-k/edit?tab=t.0)**
 
 ### Hypotheses we are testing
 
