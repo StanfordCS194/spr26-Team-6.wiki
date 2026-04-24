@@ -58,7 +58,7 @@ We became more of an expert on this target audience by combining (a) hands-on ex
 
 As of April 23, we will have interacted with (at minimum) two members of the target audience.
 
-- On **Thursday, April 23**, we interacted with **[TODO — April 23 interviewee: name, title, company, years of contracting experience, link to notes]**.
+- On **Thursday, April 23**, we interacted with **Lauren Smalley** from Kiefer Consulting. She is a Senior Project Manager with 12 years of experience. 
 - On **Friday, April 24**, we have an interview scheduled with **Edda Bouslog**, Vice President of Quality at **Cynergy Professional Systems**.
 
 We also sent emails to **32 different companies** — full outreach tracker **[here](https://docs.google.com/spreadsheets/d/1Jj0yOaa6jxJrSd4sOAHvrZMFav3zCrqCoXEyUnwnI4o/edit?usp=sharing)**. If we continue to receive additional responses from our target audience, we plan to continue sending emails and scheduling interviews through next week.
