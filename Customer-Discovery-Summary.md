@@ -144,3 +144,7 @@ The full source instrument lives in our **[Hypothesis Document](https://docs.goo
 | Prototype-test completed | [TODO] | [TODO] % |
 
 ---
+
+## 6. PRD Updates from Customer Discovery
+
+Our PRD will be updated following our interview with Edda Bouslog on April 24. We want to gather feedback from multiple sources before making changes to our requirements, so that our updates reflect a broader set of perspectives rather than a single conversation.
