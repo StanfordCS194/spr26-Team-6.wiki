@@ -12,6 +12,9 @@ We determined our target audience by first determining the broader population th
 
 We landed upon our final combination of **California IT, technology, and telecommunications** for several reasons. First, our team's location in California means that we are able to reach and understand Californian customers easier than Virginia contractors. Our regional location allows us to hone in on the specific needs of California contractors, turning them into our desperate users. Additionally, our team has more background knowledge in IT, technology, and telecommunications, allowing us to establish more credibility by serving this industry. As our customers would trust our backgrounds more, we would be able to establish stronger relationships with our customers more quickly. Thus, the California IT, technology, and telecommunications space would serve as the best foothold for building this project, with the opportunity to expand into other industries or states should our initial product go well. Finally, we were also incentivized to choose IT, technology, and telecommunications as our industry area as we were not aware of any other team who has previously chosen this subcategory. We know that a team chose to focus specifically on construction last quarter. In the spirit of building something which addresses a pain point for an underserved group of people, we believe that choosing a different area of industry would be more beneficial for the contractors we aim to help.
 
+Our interviews further sharpened this framing. Our conversation with Lauren from Kiefer Consulting, a firm with well-established state and local agency relationships, helped confirm that large, mature, established contractors are not our desperate user. Lauren noted that smaller to medium sized firms without institutional procurement knowledge are the ones who struggle most with RFP evaluation, describing the process as "overwhelming" for those who don't already know how government procurement works. This validated our hypothesis that the most acute pain belongs to smaller or newer California IT/tech/telecom contractors who are trying to compete for public-sector work without a dedicated business development or proposal writing team behind them.
+
+
 ---
 
 ## 2. Becoming Experts on the Target Audience
@@ -37,6 +40,7 @@ We became more of an expert on this target audience by combining (a) hands-on ex
 
 - **Jen** (course staff) — we walked Jen through our original "all government contracting, all industries" framing and used her feedback to **rescope** to a region-and-industry slice we could realistically serve in 10 weeks. This conversation is the direct cause of the CA × IT/tech/telecom narrowing.
 - **Prior CS194W teams** — we cross-checked which slices of the gov-contracting space had already been worked on. Knowing previous teams had focused on construction was a deciding factor in choosing IT/tech/telecom (the underserved-population principle the assignment rewards).
+- Lauren, Senior Project Manager at Kiefer Consulting (April 23, 2026) — our first practitioner interview gave us ground-level validation of the core pain points. Lauren confirmed that important RFP details are frequently buried in attachments, addenda, and compliance forms rather than up-front in the main document, and that evaluating an unfamiliar opportunity can take a couple of hours before a team even decides whether to pursue it. 
 - _[TODO]_ Once we complete the April 23 and April 24 interviews (and any follow-ups), summarize here the **practitioner-side** expertise we gained from CA IT contractors themselves — separate from the secondary-research and course-staff conversations above.
 
 **Key insights and how they changed our assumptions:**
@@ -57,15 +61,15 @@ As of April 23, we will have interacted with (at minimum) two members of the tar
 - On **Thursday, April 23**, we interacted with **[TODO — April 23 interviewee: name, title, company, years of contracting experience, link to notes]**.
 - On **Friday, April 24**, we have an interview scheduled with **Edda Bouslog**, Vice President of Quality at **Cynergy Professional Systems**.
 
-We also sent emails to **32 different companies** — full outreach tracker **[here](https://docs.google.com/spreadsheets/d/1Jj0yOaa6jxJrSd4sOAHvrZMFav3zCrqCoXEyUnwnI4o/edit?usp=sharing)**. If we continue to receive additional responses from our target audience, we plan to continue scheduling interviews next week.
+We also sent emails to **32 different companies** — full outreach tracker **[here](https://docs.google.com/spreadsheets/d/1Jj0yOaa6jxJrSd4sOAHvrZMFav3zCrqCoXEyUnwnI4o/edit?usp=sharing)**. If we continue to receive additional responses from our target audience, we plan to continue sending emails and scheduling interviews through next week.
 
 **Running interaction count (as of 2026-04-23):**
 
 | Metric | Count |
 |---|---|
 | Outreach emails sent | 32 |
-| Interviews scheduled | **[TODO]** |
-| Interviews completed | **[TODO]** |
+| Interviews scheduled | 2 |
+| Interviews completed | 1 |
 | Interviews this coming week (planned) | **[TODO]** |
 
 ---
@@ -121,13 +125,12 @@ The full source instrument lives in our **[Hypothesis Document](https://docs.goo
 
 ## 5. Data Collected — Tabular Display
 
-### Interview + prototype-test data
+| Date | Interviewee | Hypotheses Tested | Quantitative Signals | Qualitative Observations | Implications for PRD |
+|---|---|---|---|---|---|
+| 2026-04-23 | **Lauren** Kiefer Consulting — Senior Project Manager (Zoom) | H1, H2, H3, H4 | - 8-factor importance scores (pending) - Keyword list (pending) | - Key RFP details are frequently buried in attachments and addenda, not the main document - A compatibility score alone is not trusted without explanation of how it was derived - Generate Summary was identified as the most immediately valuable feature - Proposal generation seen as too generic to be useful without heavy editing - Smaller firms without established relationships face significantly higher friction in the evaluation process - Saving opportunities is only useful if accompanied by status tracking and multi-user visibility - Uploading internal data requires clear answers on storage and access controls before teams will opt in | - Add source citations and page references inside generated summaries - Add explainability layer to compatibility score — surface positive fit signals and disqualification risks separately - Deprioritize proposal generation for MVP - Add pipeline status management (reviewing / pursuing / passed / submitted / awaiting partner input) - Start data ingestion with sanitized capability profiles before requesting full proposal uploads - Primary buyer is leadership or BD lead; security and data handling are prerequisites for buy-in |
+| 2026-04-24 | **Edda Bouslog** Cynergy Professional Systems — VP of Quality (TBD) | H1, H2, H3, H4 | - 8-factor importance scores (pending) - Keyword list (pending) | — pending interview — | — pending interview — |
+| TBD | — | — | — | — | — |
 
-| Date | Interviewee | Company / Role | Channel | Prototype Shown | Key Hypotheses Tested | Quantitative Signals | Qualitative Quotes / Observations | Implications for PRD |
-|---|---|---|---|---|---|---|---|---|
-| 2026-04-23 | [TODO] | [TODO] | [TODO – Zoom / in-person / phone] | Dashboard + RFP detail view ([mock](https://spr26-team-6-mock.vercel.app/)) | H1, H2, H3, H4 | [TODO – 8-factor importance scores 0–100; elicited keyword list] | [TODO] | [TODO] |
-| 2026-04-24 | Edda Bouslog | Cynergy Professional Systems — VP of Quality | [TODO – Zoom / in-person] | Dashboard + RFP detail view ([mock](https://spr26-team-6-mock.vercel.app/)) | H1, H2, H3, H4 | [TODO – 8-factor importance scores 0–100; elicited keyword list] | [TODO] | [TODO] |
-| [TODO] | [TODO] | [TODO] | [TODO] | [TODO] | [TODO – e.g., H1, H3] | [TODO] | [TODO] | [TODO] |
 
 ### Outreach funnel
 
