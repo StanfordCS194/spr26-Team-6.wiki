@@ -137,7 +137,6 @@ The full source instrument lives in our **[Hypothesis Document](https://docs.goo
 | Stage | Count | Conversion from prior stage |
 |---|---|---|
 | Emails sent | 32 | — |
-| Emails opened | [TODO] | [TODO] % |
 | Replied | [TODO] | [TODO] % |
 | Interview scheduled | [TODO] | [TODO] % |
 | Interview completed | [TODO] | [TODO] % |
