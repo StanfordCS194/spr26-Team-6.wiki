@@ -117,9 +117,14 @@ The full source instrument lives in our **[Hypothesis Document](https://docs.goo
 
 ### Data we collected beyond subjective observations
 
+Summary:
 - **Per-interviewee importance scores (0–100) for the 8 compatibility-score factors** — directly aggregable across interviews into a ranked, weighted view of what the score should actually weight (this is the cleanest quantitative output of the current interview design).
 - **Keyword lists elicited per interviewee** — comparable across interviews (overlap vs. our seed list of Data Center / Cloud / Software Dev / Cybersecurity / AI / IT Infra Modernization).
 - **[TODO]** Add post-session quantitative signals as we collect them — task-success rate on prototype walkthrough, count of clarifying questions, count of unprompted feature requests, 1–5 Likert on "would pay for this."
+
+We measured the response to the prototype by allowing our customer to look through the dashboard without any input from us for about 60 seconds and then asking them for their input to questions from our hypothesis document about specific features: the compatibility score, the summary generator, the proposal generator, and the pipeline/save functionality. We paid close attention to which features generated immediate recognition of value versus skepticism or confusion.
+
+In addition to subjective observations, we collected data by tracking hypothesis-by-hypothesis reactions across interviews, noting where interviewees pushed back, where they asked clarifying questions, and where they expressed unprompted enthusiasm. This allowed us to understand features by perceived value, identify which user assumptions held up, and surface new requirements, like source citations in summaries, explainability behind compatibility scores, and pipeline status tracking, that we had not originally scoped. Or issues of where we needed additional context/information, specifically regarding the compatibility scores and why the contract matched with the company.
 
 ---
 
