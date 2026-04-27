@@ -117,6 +117,7 @@ The full source instrument lives in our **[Hypothesis Document](https://docs.goo
 - **Methodology — structured hypothesis-driven interview** combining (a) open-ended elicitation tied to H1–H4, (b) a **keyword-elicitation task** ("what terms do you use today to find RFPs?") that produces a comparable list per interviewee, and (c) the **0–100 forced-ranking task** on the 8 compatibility-score factors above, which yields per-factor importance scores we can aggregate across interviews.
 - **Active prototype walkthrough** of the [hosted mock](https://spr26-team-6-mock.vercel.app/) — interviewees navigate the dashboard, open an RFP detail view, and react to "Generate Summary" / "Generate Proposal Template" / "Save RFP" affordances while we capture verbal reactions and observed friction points.
 - **[TODO — Passive instrumentation]** click tracking, time-per-screen, scroll depth, drop-off on the compatibility-score card, click-through rate on "Generate Summary" vs. "Generate Proposal Template."
+- **Next.js dashboard (`web/` on `main`):** ready-to-instrument controls include **sidebar RFP card select**, **header search** (filters list client-side), **detail tab switch** (Overview vs. AI analysis), **Save to profile**, **Generate summary**, **Draft proposal** (toast stubs), **profile drawer open/close**, and **opening a saved RFP from the profile list** (selects RFP + closes drawer). Wire events to analytics when tooling is chosen.
 
 ### Data we collected beyond subjective observations
 

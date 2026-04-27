@@ -163,7 +163,17 @@ Frontend work is tracked in GitHub as **[#13 Sidebar](https://github.com/Stanfor
 | #14 | `Detail`, `Actions` (save / summary / proposal stretch) |
 | #15 | `Profile`, `Saved`, optional `StretchIngest` |
 
-**Documentation rule:** whenever a PR merges code for one of these issues, update this page if diagrams or data-model bullets no longer match reality, and complete the per-issue checklist on **[Frontend and wiki rollout plan](Frontend-and-Wiki-Rollout-Plan)**. The repository holds the full technical plan at [`docs/FRONTEND_IMPLEMENTATION_PLAN.md`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/docs/FRONTEND_IMPLEMENTATION_PLAN.md).
+**Documentation rule:** whenever a PR merges code for one of these issues, update this page if diagrams or data-model bullets no longer match reality, and keep **[Frontend Implementation Plan](Frontend-Implementation-Plan)** in sync. The two pages together are the as-built UI source of truth.
+
+### As-built frontend (Next.js)
+
+The runnable dashboard lives under **`web/`** on `main` (Next.js 16 App Router):
+
+- **Route:** `/` — [`web/app/page.tsx`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/app/page.tsx) composes the shell from [`web/components/Dashboard.tsx`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/Dashboard.tsx).
+- **Issue #13:** [`GlobalHeader`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/GlobalHeader.tsx) (search + profile launcher), [`RfpSidebar`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/RfpSidebar.tsx) + [`RfpCard`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/RfpCard.tsx) + [`ScoreRing`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/ScoreRing.tsx); layout uses **~30% / 70%** columns at `lg` breakpoints.
+- **Issue #14:** [`DetailPanel`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/DetailPanel.tsx) — empty state, Overview/AI tabs with markdown stubs, action bar (save, summary, proposal stubs).
+- **Issue #15:** [`ProfileDrawer`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/ProfileDrawer.tsx) — slide-over, capability fields, saved RFP list; state in [`DashboardContext`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/context/DashboardContext.tsx) with **`localStorage` only** (no Postgres / auth yet).
+- **Data:** mock list in [`web/lib/mockData.ts`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/lib/mockData.ts) stands in for SAM.gov + `SCORE_CACHE` until the ingestion and scoring pipelines are wired.
 
 ## Design notes
 
