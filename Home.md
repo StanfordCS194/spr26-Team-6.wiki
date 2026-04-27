@@ -18,3 +18,5 @@ Aliyan | | Applied AI, SWE | Learning, Exploring new ideas | Starting and finish
 Links for team communication: Please see the team member matrix for email addresses. The Slack channel is available at https://app.slack.com/client/E7SAV7LAD/C0AR0PK6CFM?_gl=1*ocofpn*_gcl_au*MTg0NjMzNjU0Ni4xNzcwOTM0NTc0Ljc3NzE1NTE4My4xNzcwOTM2NjE0LjE3NzA5MzY2MTQ.
 
 Our README.MD file is also available in this repository. You can also view our benchmarking and brainstorming session notes in our wiki.
+
+**Engineering:** [System Architecture](https://github.com/StanfordCS194/spr26-Team-6/wiki/System-Architecture) and the [Frontend and wiki rollout plan](https://github.com/StanfordCS194/spr26-Team-6/wiki/Frontend-and-Wiki-Rollout-Plan) tie GitHub Issues [#13](https://github.com/StanfordCS194/spr26-Team-6/issues/13)–[#15](https://github.com/StanfordCS194/spr26-Team-6/issues/15) to wiki updates. The canonical technical plan is [`docs/FRONTEND_IMPLEMENTATION_PLAN.md`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/docs/FRONTEND_IMPLEMENTATION_PLAN.md) in the code repo.

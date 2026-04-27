@@ -153,6 +153,18 @@ sequenceDiagram
   LLM->>UI: Summary and optional proposal draft stretch
 ```
 
+## GitHub Issues 13–15 and wiki maintenance
+
+Frontend work is tracked in GitHub as **[#13 Sidebar](https://github.com/StanfordCS194/spr26-Team-6/issues/13)**, **[#14 Detail Window](https://github.com/StanfordCS194/spr26-Team-6/issues/14)**, and **[#15 Profile](https://github.com/StanfordCS194/spr26-Team-6/issues/15)**. They map to the **Next.js front end** subgraph above:
+
+| Issue | UI region in diagram |
+|-------|----------------------|
+| #13 | `Sidebar`, `Filters`, list → header search |
+| #14 | `Detail`, `Actions` (save / summary / proposal stretch) |
+| #15 | `Profile`, `Saved`, optional `StretchIngest` |
+
+**Documentation rule:** whenever a PR merges code for one of these issues, update this page if diagrams or data-model bullets no longer match reality, and complete the per-issue checklist on **[Frontend and wiki rollout plan](Frontend-and-Wiki-Rollout-Plan)**. The repository holds the full technical plan at [`docs/FRONTEND_IMPLEMENTATION_PLAN.md`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/docs/FRONTEND_IMPLEMENTATION_PLAN.md).
+
 ## Design notes
 
 - **Classifier** runs after fetch and before heavy OCR and database writes, to avoid storing irrelevant opportunities.

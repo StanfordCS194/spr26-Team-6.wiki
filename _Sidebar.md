@@ -4,6 +4,8 @@ This sidebar holds our most important pages relevant to our project. Current pag
 3. [Potential New Features](https://github.com/StanfordCS194/spr26-Team-6/wiki/Potential-Features-to-add)
 4. [PRD](https://github.com/StanfordCS194/spr26-Team-6/wiki/Product-Requirements-Document-(PRD))
 5. [Customer Discovery Summary](https://github.com/StanfordCS194/spr26-Team-6/wiki/Customer-Discovery-Summary)
+6. [System Architecture](https://github.com/StanfordCS194/spr26-Team-6/wiki/System-Architecture)
+7. [Frontend and wiki rollout plan](https://github.com/StanfordCS194/spr26-Team-6/wiki/Frontend-and-Wiki-Rollout-Plan) (Issues #13–#15 + doc checklist)
 
 Please note: Our fun pages are included below in order to reduce clutter.
 1. [Cats](https://github.com/StanfordCS194/spr26-Team-6/wiki/Cats)

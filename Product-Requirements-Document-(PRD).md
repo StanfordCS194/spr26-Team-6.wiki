@@ -1,3 +1,5 @@
 Our Project Requirements Document (PRD) is available on a Google Doc at the following link: [PRD](https://docs.google.com/document/d/1gPhUZhes5RaExsT8kO_iatGe0guwdGa-rwMv7tH2UgE/edit?usp=sharing).
 
 This document was last updated on 4/22/2026.
+
+**Implementation traceability:** UI work for GitHub Issues [#13](https://github.com/StanfordCS194/spr26-Team-6/issues/13)–[#15](https://github.com/StanfordCS194/spr26-Team-6/issues/15) is planned in the repo ([`docs/FRONTEND_IMPLEMENTATION_PLAN.md`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/docs/FRONTEND_IMPLEMENTATION_PLAN.md)) and each merge must follow the wiki checklist on [Frontend and wiki rollout plan](https://github.com/StanfordCS194/spr26-Team-6/wiki/Frontend-and-Wiki-Rollout-Plan). When closing an issue, cite the relevant PRD section in the Google Doc in the issue comment.
