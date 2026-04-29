@@ -5,7 +5,7 @@ This sidebar holds our most important pages relevant to our project. Current pag
 4. [PRD](https://github.com/StanfordCS194/spr26-Team-6/wiki/Product-Requirements-Document-(PRD))
 5. [Customer Discovery Summary](https://github.com/StanfordCS194/spr26-Team-6/wiki/Customer-Discovery-Summary)
 6. [System Architecture](https://github.com/StanfordCS194/spr26-Team-6/wiki/System-Architecture)
-7. [Frontend Implementation Plan](https://github.com/StanfordCS194/spr26-Team-6/wiki/Frontend-Implementation-Plan) (as-built Next.js dashboard; Issues #13–#15)
+7. [Frontend Implementation Plan](https://github.com/StanfordCS194/spr26-Team-6/wiki/Frontend-Implementation-Plan)
 
 Please note: Our fun pages are included below in order to reduce clutter.
 1. [Cats](https://github.com/StanfordCS194/spr26-Team-6/wiki/Cats)
