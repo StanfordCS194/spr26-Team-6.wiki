@@ -1,4 +1,5 @@
 Name | Zion Asemota 
+ | --- | --- |
 19 slide walkthrough is too long, more on the walkthrough below:
 - Differentiate walkthrough (quick) vs tutorial (in depth)
 - 5/19 is a little confusing because it says "search bar" but the user doesn't know where it is. Maybe make the search bar glow. Same as what we did for 6/19
@@ -12,4 +13,3 @@ Wishes that our listings had as much information as the caleprocure site ⇒ the
 Likes the idea of the matching system (which has not be implemented yet)
 Would like more advanced search criteria (e.g. UNSPSC codes, location within CA)
 Let users customize sort: sort by date, sort by match, sort by alphabetical, etc.
- | --- |
