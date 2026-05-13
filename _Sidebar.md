@@ -8,6 +8,7 @@ This sidebar holds our most important pages relevant to our project. Current pag
 7. [Frontend Implementation Plan](https://github.com/StanfordCS194/spr26-Team-6/wiki/Frontend-Implementation-Plan)
 8. [Measure for Success: OKRs and KPIs](https://docs.google.com/document/d/1x8cxHuLjcFAjua9Kl_60MU8NVKF2MrXc10zV7dT7ItU/edit?usp=sharing)
 9. [Midpoint Test Plan](https://docs.google.com/document/d/1ltmPf_l2GTyfLitF8pJw8eNxjm97aU_DQJYGPDLOeWk/edit?usp=sharing)
+9. [Midpoint Test Plan](https://docs.google.com/document/d/1ltmPf_l2GTyfLitF8pJw8eNxjm97aU_DQJYGPDLOeWk/edit?usp=sharing)
 
 Please note: Our fun pages are included below in order to reduce clutter.
 1. [Cats](https://github.com/StanfordCS194/spr26-Team-6/wiki/Cats)
