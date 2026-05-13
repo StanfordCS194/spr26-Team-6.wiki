@@ -1,6 +1,6 @@
 <table>
   <tr>
-    <td colspan="2">
+    <td colspan="6">
       <!-- Full-width section -->
     </td>
   </tr>
