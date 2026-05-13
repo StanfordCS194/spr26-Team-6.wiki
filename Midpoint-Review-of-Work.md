@@ -1,7 +1,6 @@
 Name | Zion Asemota 
  | --- | --- |
-19 slide walkthrough is too long, more on the walkthrough below:
-- Differentiate walkthrough (quick) vs tutorial (in depth)
+- 19 slide walkthrough is too long, more on the walkthrough below: <br> - Differentiate walkthrough (quick) vs tutorial (in depth)
 - 5/19 is a little confusing because it says "search bar" but the user doesn't know where it is. Maybe make the search bar glow. Same as what we did for 6/19
 - Same for 7/19 with the filter
 - Combine search and filter (5/19 and 7/19)
