@@ -1,4 +1,3 @@
-| Name | User's name |
 | Observations | User feedback from form |
 | --- | --- |
 | Name | Zion |
