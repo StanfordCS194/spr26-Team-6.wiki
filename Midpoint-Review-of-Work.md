@@ -11,4 +11,4 @@ Likes the tags on each contract
 Wishes that our listings had as much information as the caleprocure site ⇒ the current breakdown of info is to have the overview be concise and more info in the PDFs tab. Would be nice to have dropdowns that start off as closed and can be opened up (doesn't overwhelm the user but lets them have the option to access that information if they want). Wants to display UNSPSC codes.
 Likes the idea of the matching system (which has not be implemented yet)
 Would like more advanced search criteria (e.g. UNSPSC codes, location within CA)
-Let users customize sort: sort by date, sort by match, sort by alphabetical, etc.
+Let users customize sort: sort by date, sort by match, sort by alphabetical, etc. |
