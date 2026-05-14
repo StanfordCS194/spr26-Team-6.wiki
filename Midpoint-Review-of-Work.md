@@ -7,7 +7,7 @@ See documentation for the setup, goals, expected outcomes, and user feedback/ana
 - Recruited a diverse set of testers (6 personas across desktop and mobile) and got meaningful coverage of both workflows
 - Sequenced the tests carefully: we waited until after both workflows were complete before prompting for comparison questions, which kept users from being biased toward GovBid early on
 - Captured both implicit observations (where users hesitated, what they clicked first, and what they seemed to get stuck on) and explicit form responses, which let us cross-check what users said against what they actually did
-- Built enough of the product that users could meaningfully engage with it — multiple testers commented on the polish of the UI for a Demo Day 2 build
+- Built enough of the product that users could meaningfully engage with it
 
 ### What we'll do differently next time
 
