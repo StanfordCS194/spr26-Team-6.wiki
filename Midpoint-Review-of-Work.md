@@ -53,7 +53,7 @@ See documentation for the setup, goals, expected outcomes, and user feedback/ana
 - Expand the main description area in Variant A
 - Resolve the Saved vs. History distinction (rename, merge, or visually differentiate)
 
-#### Bugs:
+#### Bugs/Features Not Yet Implemented (But Were Commented On): 
 
 - Dashboard close behavior
 - Notifications not clickable
