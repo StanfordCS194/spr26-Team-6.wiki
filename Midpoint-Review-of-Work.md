@@ -1,5 +1,7 @@
 See documentation for the setup, goals, expected outcomes, and user feedback/analysis [here](https://docs.google.com/document/d/11PyKX88wRkR8_N8xbnzHxkTHryiIDkpkXtGigpYBRqI/edit?usp=sharing).
 
+**PostHog:** [PostHog midpoint analysis](https://github.com/StanfordCS194/spr26-Team-6/wiki/PostHog-Midpoint-Analysis) (personaa / personab / personac; data files `posthog-midpoint.csv` and `posthog-personas.json` in this wiki).
+
 ## CONCLUSIONS + ANALYSIS
 
 ### What we did well
