@@ -1,6 +1,8 @@
 # System architecture
 
-This page captures the proposed end-to-end architecture for our RFP sourcing and matching platform: ingestion (API and scrapers), classification, document extraction, normalization, storage with vectors and RAG, LLM features, and the Next.js interface.
+**Last synced with code:** June 2026.
+
+This page captures the end-to-end architecture for GovBid: ingestion (API and scrapers), classification, document extraction, normalization, storage with vectors and RAG, LLM features, and the Next.js interface. Sections below include both the original design intent and **as-built** status where the implementation has diverged or advanced.
 
 ## End-to-end architecture
 
@@ -165,15 +167,54 @@ Frontend work is tracked in GitHub as **[#13 Sidebar](https://github.com/Stanfor
 
 **Documentation rule:** whenever a PR merges code for one of these issues, update this page if diagrams or data-model bullets no longer match reality, and keep **[Frontend Implementation Plan](Frontend-Implementation-Plan)** in sync. The two pages together are the as-built UI source of truth.
 
-### As-built frontend (Next.js)
+### As-built ingestion pipeline (Python)
 
-The runnable dashboard lives under **`web/`** on `main` (Next.js 16 App Router):
+The backend pipeline lives at the repo root and runs per-source via [`run_pipeline.py`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/run_pipeline.py):
 
-- **Route:** `/` — [`web/app/page.tsx`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/app/page.tsx) composes the shell from [`web/components/Dashboard.tsx`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/Dashboard.tsx).
-- **Issue #13:** [`GlobalHeader`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/GlobalHeader.tsx) (search + profile launcher), [`RfpSidebar`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/RfpSidebar.tsx) + [`RfpCard`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/RfpCard.tsx) + [`ScoreRing`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/ScoreRing.tsx); layout uses **~30% / 70%** columns at `lg` breakpoints.
-- **Issue #14:** [`DetailPanel`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/DetailPanel.tsx) — empty state, Overview/AI tabs with markdown stubs, action bar (save, summary, proposal stubs).
-- **Issue #15:** [`ProfileDrawer`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/ProfileDrawer.tsx) — slide-over, capability fields, saved RFP list; state in [`DashboardContext`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/context/DashboardContext.tsx) with **`localStorage` only** (no Postgres / auth yet).
-- **Data:** mock list in [`web/lib/mockData.ts`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/lib/mockData.ts) stands in for SAM.gov + `SCORE_CACHE` until the ingestion and scoring pipelines are wired.
+| Source flag | Scraper | Raw prefix | Daily default? |
+|-------------|---------|------------|----------------|
+| `eProcure` | Cal eProcure (Playwright) | `caleprocure_` | Yes (public) |
+| `planetbids` | PlanetBids portals | `planetbids_` | Yes (public) |
+| `bidnet` | BidNet Direct (vendor login) | `bidnet_` | Opt-in (`DAILY_INGEST_BIDNET=1`) |
+| `sam` | SAM.gov API | `samgov_` | Opt-in (`DAILY_INGEST_SAM=1`) |
+
+**Daily job:** GitHub Actions [`.github/workflows/daily-ingest.yml`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/.github/workflows/daily-ingest.yml) runs `scripts/daily_ingest_public.sh` at 14:00 UTC (Cal eProcure + all PlanetBids portals from [`scraper/config/public_sources.json`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/scraper/config/public_sources.json)). Rows without at least one PDF URL are skipped at upsert; the dashboard only lists RFPs with `pdf_url_1` set.
+
+**Stages per source:** scrape → normalize/tag → Supabase upsert into `public.rfps` (keyed on `(source, external_id)`). See [Developer Setup](Developer-Setup) for env vars and commands.
+
+### As-built frontend (Next.js + Supabase)
+
+The runnable dashboard lives under **`web/`** (Next.js 16 App Router, deployed on Vercel):
+
+| Route | Auth | Purpose |
+|-------|------|---------|
+| `/` | Required | Main dashboard — feed, filters, detail pane, profile drawer |
+| `/login` | Public | Email + password sign-in / sign-up (Supabase Auth) |
+| `/demo` | Required | Demo presentation layout with walkthrough + portal comparison panel |
+| `/auth/callback` | — | Supabase email-confirmation / OAuth code exchange |
+
+**Data layer:** [`DashboardContext`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/context/DashboardContext.tsx) reads and writes live Supabase tables — `rfps`, `scores`, `saved_rfps`, `contractors`, `contractor_past_projects`, `viewed_rfps`, `rfp_summaries`. Mock fixtures in [`web/lib/mockData.ts`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/lib/mockData.ts) are unused in production.
+
+**Issue #13 (sidebar + feed):** [`GlobalHeader`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/GlobalHeader.tsx) (Dashboard / Saved / History nav), [`RfpSidebar`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/RfpSidebar.tsx) (search, source/tag/date/price filters, sort), [`RfpFeed`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/RfpFeed.tsx) + [`RfpCard`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/RfpCard.tsx) + [`ScoreRing`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/ScoreRing.tsx). Layout uses [`ResizableSplitPane`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/ResizableSplitPane.tsx) (~30% / 70% at `lg`).
+
+**Issue #14 (detail):** [`DetailPanel`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/DetailPanel.tsx) — five tabs (Overview, Source PDF, Summary, AI analysis, Match Details). Summary tab calls `POST /api/summary`; Match tab calls `POST /api/score` and renders radar breakdown. AI analysis tab still uses template markdown (RAG route exists but is not wired to UI).
+
+**Issue #15 (profile):** [`ProfileDrawer`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/ProfileDrawer.tsx) — contractor profile saved to `contractors` + `contractor_past_projects`; saved RFP list from `saved_rfps` with drag reorder. Contacts tab is placeholder UI.
+
+**API routes (server):**
+
+| Route | Wired to UI? | Purpose |
+|-------|--------------|---------|
+| `POST /api/score` | Yes | Compatibility scoring → `scores` table |
+| `POST /api/summary` | Yes | OpenAI structured RFP summary |
+| `GET /api/posthog-config` | Yes | Runtime PostHog key for Vercel Preview |
+| `POST /api/rag-summary` | No | Groq + RAG contractor-aware summary (server-only) |
+| `POST /api/profile-suggest` | No | AI profile suggestions from paste/URL (server-only) |
+| `POST /api/rag-test` | No | RAG retrieval test harness (server-only) |
+
+**Analytics:** PostHog via [`PostHogProvider`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/PostHogProvider.tsx). List-card A/B via `NEXT_PUBLIC_LIST_CARD_LAYOUT` (`headline_first` vs `score_first`). See [PostHog Midpoint Analysis](PostHog-Midpoint-Analysis).
+
+**Still stubbed / incomplete:** notification panel (hardcoded seed data), history nav (reads `viewed_rfps` but does not write on selection), contacts tab, eligibility bullets in detail panel, `+` create-opportunity button.
 
 ## Design notes
 
