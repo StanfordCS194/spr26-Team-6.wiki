@@ -10,6 +10,8 @@ Team Music: Self-Aware by Temper City
 
 [GovBid Intro Video](https://www.youtube.com/watch?v=EPjRHpPjcDc) — A short product overview on how GovBid helps small and midsize contractors find, evaluate, and compete for government contracts without a full-time proposal team.
 
+## Project Information
+
 Synopsis of Project: The current government contracting landscape is defined by a bureaucratic barrier. We will implement Enterprise Idea #3, which highlights how the sector is currently a labyrinth of dense PDFs and complex compliance hurdles. This allows large firms to hold a natural monopoly with dedicated proposal teams and deep understandings of contract bidding systems, essentially locking out smaller, agile innovators who do not have the manpower or resources to sift through thousands of pages. Our project will aim to democratize access to government contracts by building an automated sourcing and a feasibility synthesis engine. Instead of a manual review process, our platform will use an LLM with Retrieval-Augmented Generation to scan daily postings from [SAM.gov](http://sam.gov/) to automatically match a contractor’s specific capabilities against the requirements of new bids. Our system will provide a "compatibility score”, create a short summary of work required, matching past work and current capabilities, allowing smaller firms to compete with established firms without the overhead of full-time bid-writing staff teams.
 
 Team Member Matrix:
