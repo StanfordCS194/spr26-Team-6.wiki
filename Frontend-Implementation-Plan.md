@@ -32,7 +32,7 @@ Entry: [`web/app/page.tsx`](https://github.com/StanfordCS194/spr26-Team-6/blob/m
 ## State and persistence
 
 - **Context:** [`DashboardContext.tsx`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/context/DashboardContext.tsx) — auth, RFP feed, filters, sort, selection, saves, profile, scoring, summary generation.
-- **Supabase tables:** `rfps`, `scores`, `saved_rfps`, `contractors`, `contractor_past_projects`, `viewed_rfps` (read), `rfp_summaries` (read cache).
+- **Supabase tables:** `rfps`, `scores`, `saved_rfps` (includes `notes`, `bid_status`, `sort_position`), `contractors`, `contractor_past_projects`, `viewed_rfps` (read), `rfp_summaries` (read/write cache via `/api/summary`).
 - **Local persistence:** `ResizableSplitPane` width (`localStorage`), A/B variant toggle (`localStorage`), walkthrough progress.
 - **Mock data:** [`web/lib/mockData.ts`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/lib/mockData.ts) exists for local experiments but is **not imported** by the production dashboard.
 
@@ -55,8 +55,8 @@ Email + password via Supabase Auth:
 
 ### #14 Detail window
 
-- **Tabs:** Overview, Source PDF (embedded viewer), Summary (LLM via `/api/summary`), AI analysis (template markdown — RAG not wired), Match Details (radar from `/api/score`).
-- **Actions:** save/unsave RFP (writes `saved_rfps`), generate summary on demand.
+- **Tabs:** Overview, Source PDF (embedded viewer), Summary (LLM via `/api/summary`, persisted to `rfp_summaries`), AI analysis (template markdown — RAG not wired), Match Details (radar from `/api/score`), **Notes** (per-saved-RFP notes + bid status — requires save first).
+- **Actions:** save/unsave RFP (writes `saved_rfps`), generate summary on demand, **Add deadline to calendar** (downloads `.ics` via `AddToCalendarButton` + `lib/calendar.ts`).
 - **Stubs:** hardcoded eligibility bullets; AI tab does not call `/api/rag-summary`.
 
 ### #15 Profile
@@ -102,13 +102,14 @@ Planned but not yet exposed in UI:
 - **List card layout:** `NEXT_PUBLIC_LIST_CARD_LAYOUT` = `headline_first` (default) or `score_first`. Set different values on two Vercel preview deployments to split testers.
 - **Detail panel variants:** `DashboardVariantB.tsx` + `DetailPanelVariantB.tsx` toggled via `ABTestToggle` (localStorage). See [PostHog Midpoint Analysis](PostHog-Midpoint-Analysis).
 
-## Known gaps (June 2026)
+## Known gaps (June 2026, `main` branch)
 
 - History nav reads `viewed_rfps` on load but does not write on RFP selection.
 - Notifications panel uses hardcoded seed data (`NotificationContext`).
-- Summary generation does not persist new rows back to `rfp_summaries` after `/api/summary` (client state only).
 - RAG summary API exists server-side but AI analysis tab uses template markdown.
-- `demo/golden-path.json` has placeholder UUIDs and is not referenced in code.
+- Contacts tab in profile drawer is placeholder UI.
+
+**On `feat/dashboard-design-iteration` (not yet merged to `main`):** `/demo` route, `PortalHellPanel`, `SyncStatusBanner`, and `?demo=1` demo mode. Document these once the branch lands.
 
 ## Paired wiki documentation
 

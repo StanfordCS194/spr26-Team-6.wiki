@@ -190,14 +190,14 @@ The runnable dashboard lives under **`web/`** (Next.js 16 App Router, deployed o
 |-------|------|---------|
 | `/` | Required | Main dashboard — feed, filters, detail pane, profile drawer |
 | `/login` | Public | Email + password sign-in / sign-up (Supabase Auth) |
-| `/demo` | Required | Demo presentation layout with walkthrough + portal comparison panel |
+| `/demo` | Required | Demo presentation layout (`feat/dashboard-design-iteration`; pending merge to `main`) |
 | `/auth/callback` | — | Supabase email-confirmation / OAuth code exchange |
 
 **Data layer:** [`DashboardContext`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/context/DashboardContext.tsx) reads and writes live Supabase tables — `rfps`, `scores`, `saved_rfps`, `contractors`, `contractor_past_projects`, `viewed_rfps`, `rfp_summaries`. Mock fixtures in [`web/lib/mockData.ts`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/lib/mockData.ts) are unused in production.
 
 **Issue #13 (sidebar + feed):** [`GlobalHeader`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/GlobalHeader.tsx) (Dashboard / Saved / History nav), [`RfpSidebar`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/RfpSidebar.tsx) (search, source/tag/date/price filters, sort), [`RfpFeed`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/RfpFeed.tsx) + [`RfpCard`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/RfpCard.tsx) + [`ScoreRing`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/ScoreRing.tsx). Layout uses [`ResizableSplitPane`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/ResizableSplitPane.tsx) (~30% / 70% at `lg`).
 
-**Issue #14 (detail):** [`DetailPanel`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/DetailPanel.tsx) — five tabs (Overview, Source PDF, Summary, AI analysis, Match Details). Summary tab calls `POST /api/summary`; Match tab calls `POST /api/score` and renders radar breakdown. AI analysis tab still uses template markdown (RAG route exists but is not wired to UI).
+**Issue #14 (detail):** [`DetailPanel`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/DetailPanel.tsx) — six tabs (Overview, Source PDF, Summary, AI analysis, Match Details, Notes). Summary tab calls `POST /api/summary` (persists to `rfp_summaries`); Match tab calls `POST /api/score`; Notes tab uses [`SavedRfpNotes`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/SavedRfpNotes.tsx) for per-RFP notes and bid status on `saved_rfps`. Action bar includes [`AddToCalendarButton`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/AddToCalendarButton.tsx) (`.ics` export). AI analysis tab still uses template markdown (RAG route exists but is not wired to UI).
 
 **Issue #15 (profile):** [`ProfileDrawer`](https://github.com/StanfordCS194/spr26-Team-6/blob/main/web/components/ProfileDrawer.tsx) — contractor profile saved to `contractors` + `contractor_past_projects`; saved RFP list from `saved_rfps` with drag reorder. Contacts tab is placeholder UI.
 
